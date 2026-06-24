@@ -1,0 +1,33 @@
+# --- Libros reales de Excel (NUNCA subir con datos) ---
+*.xlsx
+*.xlsm
+*.xls
+*.xlsb
+# Excepción: sí publicamos los ejemplos ficticios
+!ejemplos/*.example.csv
+
+# Datos y registros reales
+*.log
+logs/
+Trabajados/
+*_real.*
+datos/
+*.csv
+!ejemplos/*.example.csv
+copias seguridad/
+*copia*.xlsx
+
+# Secretos
+.env
+*.key
+*secret*
+*token*
+
+# Capturas / recursos internos
+*.png
+*.jpg
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store
