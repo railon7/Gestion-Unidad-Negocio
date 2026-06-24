@@ -1,5 +1,10 @@
 # Gestión-Unidad-Negocio
 
+[![Microsoft Excel](https://img.shields.io/badge/Microsoft%20Excel-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white)](https://www.microsoft.com/microsoft-365/excel)
+[![DAX](https://img.shields.io/badge/DAX-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)](https://learn.microsoft.com/dax/)
+[![Microsoft 365](https://img.shields.io/badge/Microsoft%20365-D83B01?style=for-the-badge&logo=microsoft365&logoColor=white)](https://www.microsoft.com/microsoft-365)
+[![Power Automate](https://img.shields.io/badge/Power%20Automate-0066FF?style=for-the-badge&logo=powerautomate&logoColor=white)](https://www.microsoft.com/power-platform/products/power-automate)
+
 Mini-ERP en **Excel (online)** para que cada unidad de negocio registre su operativa diaria y la transmita en vivo a la oficina central. Una sola plantilla replicable permite controlar de forma homogénea decenas de centros: caja diaria (arqueos), entrada de proveedores, inventario mensual, horas de personal y un dashboard mensual de gestión con cuenta de resultados a coste directo y comparativa interanual.
 
 > Versión **genérica y sin datos sensibles** de un proyecto real. Nombres de empresa, centro, personas, proveedores y rutas se han sustituido por marcadores o datos ficticios. El libro original con datos reales **no** se incluye.
