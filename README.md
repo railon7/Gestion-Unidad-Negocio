@@ -62,3 +62,70 @@ Gestión-Unidad-Negocio/
 ## Licencia
 
 MIT — ver [`LICENSE`](LICENSE).
+
+---
+
+# Business Unit Management
+
+[![Microsoft Excel](https://img.shields.io/badge/Microsoft%20Excel-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white)](https://www.microsoft.com/microsoft-365/excel)
+[![DAX](https://img.shields.io/badge/DAX-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)](https://learn.microsoft.com/dax/)
+[![Microsoft 365](https://img.shields.io/badge/Microsoft%20365-D83B01?style=for-the-badge&logo=microsoft365&logoColor=white)](https://www.microsoft.com/microsoft-365)
+[![Power Automate](https://img.shields.io/badge/Power%20Automate-0066FF?style=for-the-badge&logo=powerautomate&logoColor=white)](https://www.microsoft.com/power-platform/products/power-automate)
+
+Mini-ERP in **Excel (online)** for each business unit to record daily operations and transmit them live to headquarters. A single replicable template enables uniform control of dozens of locations: daily cash register reconciliation, supplier entry, monthly inventory, staffing hours, and a monthly management dashboard with direct cost income statement and year-over-year comparison.
+
+> **Generic and anonymized version** of a real project. Company, location, person, supplier, and path names have been replaced with placeholders or fictional data. The original workbook with real data is **not** included.
+
+## What it solves
+
+Each location manager needed a clear picture of how their business is performing during the year without depending on headquarters, and headquarters needed to consolidate ~25 locations in the same format. The sheet captures daily operations, automatically reconciles them (cash audits), and summarizes them in a monthly management dashboard, with prior years loaded for comparison and forecasting.
+
+## Features
+
+- **Daily POS cash reconciliation** with automatic cash and card balancing, accumulated discrepancies, and deposits pending bank entry.
+- **Robust "previous day" logic** for closed days (holidays): instead of relative references, it locates the last open day for the same POS using `SUMIFS`+`MAXIFS`/`MINIFS` and a fallback cascade (see [`docs/arqueos-logica-formulas.md`](docs/arqueos-logica-formulas.md)).
+- **Purchases** (suppliers + delivery notes), **monthly valued inventory**, and **staffing hours** (planned vs. actual labor).
+- **Monthly management dashboard**: direct cost income statement, comparison with prior years, and projections.
+- Designed for **Excel Online**: live editing and central consolidation.
+
+## Requirements
+
+- Microsoft Excel (desktop or Excel Online). Formulas use `MAXIFS`/`MINIFS` (Excel 2019+ / Microsoft 365).
+- Structured tables and named ranges.
+
+## Usage
+
+1. Review the workbook structure in [`docs/estructura-libro.md`](docs/estructura-libro.md).
+2. Study the reconciliation logic in [`docs/arqueos-logica-formulas.md`](docs/arqueos-logica-formulas.md).
+3. CSVs in [`examples/`](examples/) reproduce the schema of key tables with fictional data so you can rebuild the sheet without real data.
+4. Step-by-step usage and maintenance in [`docs/SOP-uso.md`](docs/SOP-uso.md).
+
+## Structure
+
+```
+Business-Unit-Management/
+├── README.md
+├── LICENSE
+├── .gitignore
+├── docs/
+│   ├── estructura-libro.md       # the 16 sheets and modules
+│   ├── arqueos-logica-formulas.md# the cash_daily table and its formulas
+│   ├── SOP-uso.md                # how to use/maintain the sheet
+│   └── aprendizaje.md            # problems solved
+└── examples/
+    ├── caja_diaria.example.csv
+    ├── proveedores.example.csv
+    ├── albaranes.example.csv
+    ├── horas_personal.example.csv
+    └── inventario.example.csv
+```
+
+## Problems solved (lessons learned)
+
+- **"Previous day" with closed days** → dynamic search for last open day instead of relative references. Details in [`docs/aprendizaje.md`](docs/aprendizaje.md).
+- **One template for many locations** → structured tables + named ranges that don't depend on cell positions.
+- **Reconciliation and accumulated discrepancies** → calculated columns that carry over the previous day's balance and accumulate cash and card differences.
+
+## License
+
+MIT — see [`LICENSE`](LICENSE).
